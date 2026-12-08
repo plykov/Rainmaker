@@ -1183,6 +1183,11 @@
     "ggml-org/llama.cpp@b13054",
     "ggml-org/llama.cpp@b13056",
     "ggml-org/llama.cpp@b13059",
+    "ggml-org/llama.cpp@b13071",
+    "ggml-org/llama.cpp@b13072",
+    "ggml-org/llama.cpp@b13074",
+    "ggml-org/llama.cpp@b13075",
+    "ggml-org/llama.cpp@b13077",
     "ggml-org/llama.cpp@v0.4.0",
     "ggml-org/llama.cpp@v0.4.1",
     "ggml-org/llama.cpp@v0.5.0",
@@ -1237,6 +1242,7 @@
     "vllm-project/vllm@v0.31.0",
     "vllm-project/vllm@v0.32.0",
     "vllm-project/vllm@v0.33.0rc3",
-    "vllm-project/vllm@v0.34.0"
+    "vllm-project/vllm@v0.34.0",
+    "vllm-project/vllm@v0.35.0"
   ]
 }
