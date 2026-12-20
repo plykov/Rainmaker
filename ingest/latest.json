@@ -1,26 +1,16 @@
 {
-  "at": "2026-12-19T22:17:02.470Z",
+  "at": "2026-12-20T01:11:48.904Z",
   "bootstrapped": true,
   "items": [
     {
       "repo": "ggml-org/llama.cpp",
       "class": "serving",
-      "tag": "b13525",
-      "name": "b13525",
+      "tag": "b13526",
+      "name": "b13526",
       "prerelease": true,
-      "published": "2026-12-19T19:33:49Z",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13525",
-      "body": "<details open>\n\nggml : fix 1 + erf cancellation in the exact GELU (#35117)\n\n* ggml : fix 1 + erf cancellation in the exact GELU\n\nAssisted-by: Claude Opus 5\n\n* ggml : take erfcf only in the cancelling tail\n\nerfcf costs 1.27x erff in this loop, which makes a FFN layer 10-13% slower\non CPU. The cancellation only happens below x = -5.54, so take erfcf under a\nthreshold and keep the current expression above it: same corrections, no\nmeasurable cost, since the branch is taken for fewer than one input in 10^7.\n\nAlso factors the six copies of the expression in vec.h into one helper.\n\nAssisted-by: Claude\n\n* ggml : condense the gelu_erf comment\n\nAssisted-by: Claude\n\n---------\n\nCo-authored-by: Maher EL HMISSI <Maher75017@users.noreply.github.com>\n\n</details>\n\n**Website:**\n- <https://llama.app>\n\n**Attestations:**\n- <https://github.com/ggml-org/llama.cpp/attestations/83982532>\n\n**macOS/iOS:**\n- [macOS Apple Silicon (arm64)](https://github.com/ggml-org/llama.cpp/releases/download/b13525/llama-b13525-bin-macos-arm64.tar.gz)\n- macOS Apple Silicon (arm64, KleidiAI enabled) [DISABLED](https://github.com/ggml-org/llama.cpp/pull/23780)\n- [iOS XCFramework](https://github.com/ggml-org/llama.cpp/releases/download/b13525/llama-b13525-xcframework.zip)\n\n**Linux:**\n- [Ubuntu x64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13525/llama-b13525-bin-ubuntu-x64.tar.gz)\n- [Ubuntu arm64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13525/llama-b13525-bin-ubuntu-arm64.tar.gz)\n- [Ubuntu 24.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13525/llama-b13525-bin-ubuntu-s390x.tar.gz)\n- [Ubuntu 26.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13525/llama-b13525-bin-ubuntu-26.04-s390x.tar.gz)\n- [Ubuntu 26.04 s390x (zDNN)](ht"
-    },
-    {
-      "repo": "ggml-org/llama.cpp",
-      "class": "serving",
-      "tag": "b13524",
-      "name": "b13524",
-      "prerelease": true,
-      "published": "2026-12-19T19:14:16Z",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
-      "body": "<details open>\n\nCUDA: MMQ re-quant of q2_k to q8_0 on load (#35103)\n\n* cuda: convert Q2_K to Q8_0 on load for MMQ MMA path\n\n* hip: use ggml_hip_perm for Q2_K MMQ tile load to avoid scratch spills\n\n* hip: always prefer MMQ for Q2_K on MFMA and WMMA\n\n* cuda: optimize Q2_K to Q8_0 tile load with Q8.8 fixed-point, pow2 scale, and byte_perm\n\n* cuda: document Q2_K to Q8_0 MMQ MMA tile load\n\n* hip: use hipBLAS for Q2_K on CDNA when ne11 > 256\n\n</details>\n\n**Website:**\n- <https://llama.app>\n\n**Attestations:**\n- <https://github.com/ggml-org/llama.cpp/attestations/83978305>\n\n**macOS/iOS:**\n- [macOS Apple Silicon (arm64)](https://github.com/ggml-org/llama.cpp/releases/download/b13524/llama-b13524-bin-macos-arm64.tar.gz)\n- macOS Apple Silicon (arm64, KleidiAI enabled) [DISABLED](https://github.com/ggml-org/llama.cpp/pull/23780)\n- [iOS XCFramework](https://github.com/ggml-org/llama.cpp/releases/download/b13524/llama-b13524-xcframework.zip)\n\n**Linux:**\n- [Ubuntu x64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13524/llama-b13524-bin-ubuntu-x64.tar.gz)\n- [Ubuntu arm64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13524/llama-b13524-bin-ubuntu-arm64.tar.gz)\n- [Ubuntu 24.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13524/llama-b13524-bin-ubuntu-s390x.tar.gz)\n- [Ubuntu 26.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13524/llama-b13524-bin-ubuntu-26.04-s390x.tar.gz)\n- [Ubuntu 26.04 s390x (zDNN)](https://github.com/ggml-org/llama.cpp/releases/download/b13524/llama-b13524-bin-ubuntu-zdnn-s390x.tar.gz)\n- [Ubuntu x64 (Vulkan)](https://github.com/ggml-org/llama.cpp/releases/download/b13524/llama-b13524-bin-ubuntu-vulkan-x64.tar.gz)\n- [Ubuntu arm64 (Vulkan)](https://github.com/ggml-org/llama.cpp/release"
+      "published": "2026-12-19T22:41:55Z",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+      "body": "<details open>\n\nCUDA: group the Q heads for the indexed bias in the mma FA kernel on Turing and newer (#33995)\n\n* CUDA: group the Q heads for the indexed bias in the mma FA kernel on Turing and newer\n\n* CUDA: wrap padded Q heads with fastmodulo instead of copying the bias and sinks\n\n* CUDA: pass ne12 and gqa_ratio to all FA kernels\n\n* Revert \"CUDA: pass ne12 and gqa_ratio to all FA kernels\"\n\n* CUDA: group the Q heads for the indexed bias on Volta and AMD too\n\n* CUDA: compile only the 64-column bias tiles on Volta\n\n* CUDA: wrap the padded Q heads only when they are grouped\n\n* CUDA: don't group the Q heads for the indexed bias on RDNA3\n\n---------\n\nCo-authored-by: praneshgo <227579474+praneshgo@users.noreply.github.com>\n\n</details>\n\n**Website:**\n- <https://llama.app>\n\n**Attestations:**\n- <https://github.com/ggml-org/llama.cpp/attestations/84018901>\n\n**macOS/iOS:**\n- [macOS Apple Silicon (arm64)](https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-macos-arm64.tar.gz)\n- macOS Apple Silicon (arm64, KleidiAI enabled) [DISABLED](https://github.com/ggml-org/llama.cpp/pull/23780)\n- [iOS XCFramework](https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-xcframework.zip)\n\n**Linux:**\n- [Ubuntu x64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-ubuntu-x64.tar.gz)\n- [Ubuntu arm64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-ubuntu-arm64.tar.gz)\n- [Ubuntu 24.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-ubuntu-s390x.tar.gz)\n- [Ubuntu 26.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-ubuntu-26.04-s390x.tar.gz)\n- [Ubuntu 26.04 s390x (zDNN)](https://github.com/g"
     }
   ]
 }
